@@ -1,0 +1,17 @@
+{
+  "name": "03-eval-injection",
+  "description": "Handler starts eval-ing a filter expression from the request.",
+  "old_files": {
+    "svc/handler.py": "def apply_filter(rows, expr):\n    return [r for r in rows if r.get(\"status\") == expr]\n"
+  },
+  "new_files": {
+    "svc/handler.py": "def apply_filter(rows, expr):\n    predicate = eval(\"lambda r: \" + expr)\n    return [r for r in rows if predicate(r)]\n"
+  },
+  "bugs": [
+    {
+      "path": "svc/handler.py",
+      "line": 2,
+      "category": "security"
+    }
+  ]
+}

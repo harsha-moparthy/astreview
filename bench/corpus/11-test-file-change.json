@@ -1,0 +1,11 @@
+{
+  "name": "11-test-file-change",
+  "description": "Only a test file changed; rules still run, LLM does not.",
+  "old_files": {
+    "tests/test_stats.py": "from svc.stats import total\n\n\ndef test_total():\n    assert total([1, 2, 3]) == 6\n"
+  },
+  "new_files": {
+    "tests/test_stats.py": "from svc.stats import total\n\n\ndef test_total():\n    assert total([1, 2, 3]) == 6\n\n\ndef test_total_empty():\n    assert total([]) == 0\n"
+  },
+  "bugs": []
+}

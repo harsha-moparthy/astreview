@@ -1,0 +1,17 @@
+{
+  "name": "06-zero-division",
+  "description": "New aggregate divides by len() with no empty-input guard.",
+  "old_files": {
+    "svc/stats.py": "def total(values):\n    return sum(values)\n"
+  },
+  "new_files": {
+    "svc/stats.py": "def total(values):\n    return sum(values)\n\n\ndef mean(values):\n    return sum(values) / len(values)\n"
+  },
+  "bugs": [
+    {
+      "path": "svc/stats.py",
+      "line": 6,
+      "category": "bug"
+    }
+  ]
+}

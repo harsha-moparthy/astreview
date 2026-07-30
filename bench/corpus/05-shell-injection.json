@@ -1,0 +1,17 @@
+{
+  "name": "05-shell-injection",
+  "description": "Deploy step shells out with shell=True and interpolation.",
+  "old_files": {
+    "ops/deploy.py": "import subprocess\n\n\ndef restart(service):\n    subprocess.run([\"systemctl\", \"restart\", service], check=True)\n"
+  },
+  "new_files": {
+    "ops/deploy.py": "import subprocess\n\n\ndef restart(service):\n    subprocess.run(f\"systemctl restart {service}\", shell=True, check=True)\n"
+  },
+  "bugs": [
+    {
+      "path": "ops/deploy.py",
+      "line": 5,
+      "category": "security"
+    }
+  ]
+}

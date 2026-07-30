@@ -1,0 +1,11 @@
+{
+  "name": "09-docstring-only",
+  "description": "Docstring rewritten; body untouched.",
+  "old_files": {
+    "svc/auth.py": "def verify(token):\n    \"\"\"Check token.\"\"\"\n    parts = token.split(\".\")\n    if len(parts) != 3:\n        return False\n    return _check_signature(parts)\n\n\ndef _check_signature(parts):\n    return bool(parts[2])\n"
+  },
+  "new_files": {
+    "svc/auth.py": "def verify(token):\n    \"\"\"Verify a JWT-shaped token.\n\n    Returns False for malformed tokens instead of raising, because callers\n    treat verification failure as an auth denial, not an error.\n    \"\"\"\n    parts = token.split(\".\")\n    if len(parts) != 3:\n        return False\n    return _check_signature(parts)\n\n\ndef _check_signature(parts):\n    return bool(parts[2])\n"
+  },
+  "bugs": []
+}

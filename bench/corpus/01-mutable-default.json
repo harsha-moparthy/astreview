@@ -1,0 +1,17 @@
+{
+  "name": "01-mutable-default",
+  "description": "Refactor adds a cache parameter with a mutable default.",
+  "old_files": {
+    "svc/cache.py": "def fetch(key):\n    \"\"\"Fetch a value for key.\"\"\"\n    return _backend_get(key)\n\n\ndef _backend_get(key):\n    return {\"key\": key}\n"
+  },
+  "new_files": {
+    "svc/cache.py": "def fetch(key, cache={}):\n    \"\"\"Fetch a value for key, memoized.\"\"\"\n    if key not in cache:\n        cache[key] = _backend_get(key)\n    return cache[key]\n\n\ndef _backend_get(key):\n    return {\"key\": key}\n"
+  },
+  "bugs": [
+    {
+      "path": "svc/cache.py",
+      "line": 1,
+      "category": "bug"
+    }
+  ]
+}

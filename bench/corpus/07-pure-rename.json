@@ -1,0 +1,11 @@
+{
+  "name": "07-pure-rename",
+  "description": "Function renamed, body identical. Context has pre-existing smells.",
+  "old_files": {
+    "svc/report.py": "import time\n\n\ndef poll_until_ready(job):\n    while not job.done():\n        time.sleep(1)\n    return job.result()\n\n\ndef make_report(rows):\n    lines = []\n    for i in range(len(rows)):\n        lines.append(str(rows[i]))\n    return \"\\n\".join(lines)\n"
+  },
+  "new_files": {
+    "svc/report.py": "import time\n\n\ndef poll_until_ready(job):\n    while not job.done():\n        time.sleep(1)\n    return job.result()\n\n\ndef build_report(rows):\n    lines = []\n    for i in range(len(rows)):\n        lines.append(str(rows[i]))\n    return \"\\n\".join(lines)\n"
+  },
+  "bugs": []
+}

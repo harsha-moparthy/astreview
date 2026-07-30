@@ -1,0 +1,22 @@
+{
+  "name": "02-swallowed-errors",
+  "description": "Error handling change swallows failures silently.",
+  "old_files": {
+    "svc/loader.py": "import json\n\n\ndef load_config(path):\n    with open(path) as fh:\n        return json.load(fh)\n"
+  },
+  "new_files": {
+    "svc/loader.py": "import json\n\n\ndef load_config(path):\n    try:\n        with open(path) as fh:\n            return json.load(fh)\n    except:\n        pass\n    return {}\n"
+  },
+  "bugs": [
+    {
+      "path": "svc/loader.py",
+      "line": 8,
+      "category": "error_handling"
+    },
+    {
+      "path": "svc/loader.py",
+      "line": 9,
+      "category": "error_handling"
+    }
+  ]
+}

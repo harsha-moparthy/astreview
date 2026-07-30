@@ -1,0 +1,154 @@
+{
+  "provider": "heuristic",
+  "cases": 12,
+  "line_slack": 2,
+  "pipeline": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "true_positives": 10,
+    "false_positives": 0,
+    "bugs_total": 10,
+    "bugs_found": 10,
+    "llm_calls": 8,
+    "tokens_sent": 2112,
+    "cost_usd": 0.00938,
+    "latency_s": 0.003,
+    "by_category": {
+      "bug": {
+        "tp": 3,
+        "fp": 0,
+        "precision": 1.0
+      },
+      "error_handling": {
+        "tp": 2,
+        "fp": 0,
+        "precision": 1.0
+      },
+      "maintainability": {
+        "tp": 3,
+        "fp": 0,
+        "precision": 1.0
+      },
+      "security": {
+        "tp": 2,
+        "fp": 0,
+        "precision": 1.0
+      }
+    }
+  },
+  "baseline": {
+    "precision": 0.833,
+    "recall": 0.5,
+    "true_positives": 5,
+    "false_positives": 1,
+    "bugs_total": 10,
+    "bugs_found": 5,
+    "llm_calls": 12,
+    "tokens_sent": 2448,
+    "cost_usd": 0.01102,
+    "latency_s": 0.001,
+    "by_category": {
+      "bug": {
+        "tp": 2,
+        "fp": 0,
+        "precision": 1.0
+      },
+      "error_handling": {
+        "tp": 1,
+        "fp": 0,
+        "precision": 1.0
+      },
+      "maintainability": {
+        "tp": 2,
+        "fp": 1,
+        "precision": 0.667
+      }
+    }
+  },
+  "per_case": [
+    {
+      "name": "01-mutable-default",
+      "bugs": 1,
+      "pipeline_findings": 1,
+      "baseline_findings": 0,
+      "skipped_hunks": 0
+    },
+    {
+      "name": "02-swallowed-errors",
+      "bugs": 2,
+      "pipeline_findings": 2,
+      "baseline_findings": 1,
+      "skipped_hunks": 0
+    },
+    {
+      "name": "03-eval-injection",
+      "bugs": 1,
+      "pipeline_findings": 1,
+      "baseline_findings": 0,
+      "skipped_hunks": 0
+    },
+    {
+      "name": "04-none-and-index",
+      "bugs": 2,
+      "pipeline_findings": 2,
+      "baseline_findings": 1,
+      "skipped_hunks": 0
+    },
+    {
+      "name": "05-shell-injection",
+      "bugs": 1,
+      "pipeline_findings": 1,
+      "baseline_findings": 0,
+      "skipped_hunks": 0
+    },
+    {
+      "name": "06-zero-division",
+      "bugs": 1,
+      "pipeline_findings": 1,
+      "baseline_findings": 1,
+      "skipped_hunks": 0
+    },
+    {
+      "name": "07-pure-rename",
+      "bugs": 0,
+      "pipeline_findings": 0,
+      "baseline_findings": 1,
+      "skipped_hunks": 1
+    },
+    {
+      "name": "08-formatting-only",
+      "bugs": 0,
+      "pipeline_findings": 0,
+      "baseline_findings": 0,
+      "skipped_hunks": 1
+    },
+    {
+      "name": "09-docstring-only",
+      "bugs": 0,
+      "pipeline_findings": 0,
+      "baseline_findings": 0,
+      "skipped_hunks": 1
+    },
+    {
+      "name": "10-signature-and-broad-except",
+      "bugs": 1,
+      "pipeline_findings": 1,
+      "baseline_findings": 1,
+      "skipped_hunks": 0
+    },
+    {
+      "name": "11-test-file-change",
+      "bugs": 0,
+      "pipeline_findings": 0,
+      "baseline_findings": 0,
+      "skipped_hunks": 1
+    },
+    {
+      "name": "12-file-handle-leak",
+      "bugs": 1,
+      "pipeline_findings": 1,
+      "baseline_findings": 1,
+      "skipped_hunks": 0
+    }
+  ]
+}

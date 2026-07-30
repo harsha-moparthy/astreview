@@ -1,0 +1,17 @@
+{
+  "name": "12-file-handle-leak",
+  "description": "Rewrite drops the with-block around open().",
+  "old_files": {
+    "svc/export.py": "def export_rows(rows, path):\n    with open(path, \"w\") as fh:\n        for row in rows:\n            fh.write(f\"{row}\\n\")\n"
+  },
+  "new_files": {
+    "svc/export.py": "def export_rows(rows, path):\n    fh = open(path, \"w\")\n    for row in rows:\n        fh.write(f\"{row}\\n\")\n    fh.close()\n"
+  },
+  "bugs": [
+    {
+      "path": "svc/export.py",
+      "line": 2,
+      "category": "maintainability"
+    }
+  ]
+}

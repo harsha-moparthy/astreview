@@ -1,0 +1,22 @@
+{
+  "name": "04-none-and-index",
+  "description": "New helper compares to None with == and hard-indexes a list.",
+  "old_files": {
+    "svc/util.py": "def first_active(items):\n    for item in items:\n        if item.active:\n            return item\n    return None\n"
+  },
+  "new_files": {
+    "svc/util.py": "def first_active(items):\n    active = [i for i in items if i.active]\n    return active[0]\n\n\ndef is_unset(value):\n    return value == None\n"
+  },
+  "bugs": [
+    {
+      "path": "svc/util.py",
+      "line": 3,
+      "category": "bug"
+    },
+    {
+      "path": "svc/util.py",
+      "line": 7,
+      "category": "maintainability"
+    }
+  ]
+}

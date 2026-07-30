@@ -1,0 +1,36 @@
+[project]
+name = "astreview"
+version = "0.1.0"
+description = "AST-aware AI code-review bot: tree-sitter semantic diffing, rule-based mechanical checks, triaged LLM review with per-hunk context, deduplication, and a measured evaluation harness"
+requires-python = ">=3.12"
+dependencies = [
+    "tree-sitter>=0.24",
+    "tree-sitter-python>=0.23",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+astreview = "astreview.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/astreview"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,11 @@
+{
+  "name": "08-formatting-only",
+  "description": "Black-style reflow of an existing function; no semantic change.",
+  "old_files": {
+    "svc/query.py": "def build_query(table, columns, where=None):\n    cols = \", \".join(columns)\n    sql = \"SELECT \" + cols + \" FROM \" + table\n    if where is not None:\n        sql = sql + \" WHERE \" + where\n    return sql\n"
+  },
+  "new_files": {
+    "svc/query.py": "def build_query(table, columns, where=None):\n    cols = \", \".join(columns)\n    sql = (\n        \"SELECT \"\n        + cols\n        + \" FROM \"\n        + table\n    )\n    if where is not None:\n        sql = sql + \" WHERE \" + where\n    return sql\n"
+  },
+  "bugs": []
+}

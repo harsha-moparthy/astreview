@@ -1,0 +1,17 @@
+{
+  "name": "10-signature-and-broad-except",
+  "description": "Retry wrapper added: signature changed and Exception caught broadly.",
+  "old_files": {
+    "svc/client.py": "def get(url):\n    return _http_get(url)\n\n\ndef _http_get(url):\n    raise NotImplementedError\n"
+  },
+  "new_files": {
+    "svc/client.py": "def get(url, retries=3):\n    for attempt in range(retries):\n        try:\n            return _http_get(url)\n        except Exception:\n            if attempt == retries - 1:\n                raise\n    return None\n\n\ndef _http_get(url):\n    raise NotImplementedError\n"
+  },
+  "bugs": [
+    {
+      "path": "svc/client.py",
+      "line": 5,
+      "category": "error_handling"
+    }
+  ]
+}
